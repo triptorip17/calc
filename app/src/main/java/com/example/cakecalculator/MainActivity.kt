@@ -936,9 +936,22 @@ fun CleanWhiteInput(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
-        placeholder = { Text(placeholder, color = Color(0xFF9E9690), fontSize = 14.sp) },
+        placeholder = {
+            Text(
+                text = placeholder,
+                color = Color(0xFF9E9690),
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        textStyle = LocalTextStyle.current.copy(color = InputText, fontSize = 14.sp),
+        textStyle = LocalTextStyle.current.copy(
+            color = InputText,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium
+        ),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = InputBg,
             unfocusedContainerColor = InputBg,
@@ -948,7 +961,7 @@ fun CleanWhiteInput(
         shape = RoundedCornerShape(10.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .heightIn(min = 44.dp)
     )
 }
 
