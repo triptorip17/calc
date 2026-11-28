@@ -806,26 +806,25 @@ fun IngredientDialog(
                                     )
                                 }
                             }
-                            ExposedDropdownMenu(
-                                expanded = unitDropdownExpanded,
-                                onDismissRequest = { unitDropdownExpanded = false },
-                                containerColor = SurfaceElevated
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text("Килограммы (кг)", color = TextPrimary) },
-                                    onClick = {
-                                        selectedUnit = MeasureUnit.KG
-                                        unitDropdownExpanded = false
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("Литры (л)", color = TextPrimary) },
-                                    onClick = {
-                                        selectedUnit = MeasureUnit.LITER
-                                        unitDropdownExpanded = false
-                                    }
-                                )
-                            }
+                            DropdownMenu(
+                            expanded = unitDropdownExpanded,
+                            onDismissRequest = { unitDropdownExpanded = false },
+                            modifier = Modifier.background(SurfaceElevated)
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Килограммы (кг)", color = TextPrimary) },
+                                onClick = {
+                                    selectedUnit = MeasureUnit.KG
+                                    unitDropdownExpanded = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Литры (л)", color = TextPrimary) },
+                                onClick = {
+                                    selectedUnit = MeasureUnit.LITER
+                                    unitDropdownExpanded = false
+                                }
+                            )
                         }
                     }
                 }
