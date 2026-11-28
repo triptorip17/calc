@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -36,6 +38,7 @@ import java.io.File
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
+import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,7 +77,6 @@ fun MainApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
     var savedRecipes by remember { mutableStateOf(storage.getRecipes()) }
 
-    // Calculator state
     var editingRecipeId by remember { mutableStateOf<String?>(null) }
     var cakeName by remember { mutableStateOf("") }
     var cakeWeightText by remember { mutableStateOf("1500") }
@@ -82,7 +84,6 @@ fun MainApp() {
     var markupText by remember { mutableStateOf("30") }
     var showMarkupInput by remember { mutableStateOf(false) }
 
-    // Ingredient Dialog state
     var showIngredientDialog by remember { mutableStateOf(false) }
     var ingredientToEdit by remember { mutableStateOf<Ingredient?>(null) }
 
@@ -142,7 +143,7 @@ fun MainApp() {
                         }
                         val existing = savedRecipes.find { it.id == editingRecipeId }
                         val recipe = SavedRecipe(
-                            id = editingRecipeId ?: java.util.UUID.randomUUID().toString(),
+                            id = editingRecipeId ?: UUID.randomUUID().toString(),
                             title = title,
                             weightGrams = weightGrams,
                             ingredients = ingredients,
@@ -253,7 +254,7 @@ fun BottomNavBar(
 @Composable
 fun NavTabItem(
     selected: Boolean,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     onClick: () -> Unit
 ) {
@@ -313,7 +314,6 @@ fun CalculatorScreen(
         contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Header
         item {
             Column {
                 Text(
@@ -343,7 +343,6 @@ fun CalculatorScreen(
             }
         }
 
-        // Main Calculation Card
         item {
             Card(
                 shape = RoundedCornerShape(18.dp),
@@ -469,7 +468,6 @@ fun CalculatorScreen(
             }
         }
 
-        // Summary & Markup Card
         item {
             Card(
                 shape = RoundedCornerShape(18.dp),
@@ -496,14 +494,13 @@ fun CalculatorScreen(
                         )
                     }
 
-                    // Button to toggle/add markup in percent
                     if (!showMarkupInput) {
                         OutlinedButton(
                             onClick = onToggleMarkupInput,
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = AccentSand),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, AccentSandDark)
+                            border = BorderStroke(1.dp, AccentSandDark)
                         ) {
                             Icon(Icons.Outlined.Percent, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
@@ -601,7 +598,6 @@ fun CalculatorScreen(
             }
         }
 
-        // Bottom Action Buttons
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -632,7 +628,7 @@ fun CalculatorScreen(
                         .height(50.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, SurfaceElevated)
+                    border = BorderStroke(1.dp, SurfaceElevated)
                 ) {
                     Text("Очистить", fontSize = 14.sp)
                 }
@@ -755,7 +751,6 @@ fun IngredientDialog(
                     )
                 }
 
-                // Unit dropdown + Quantity
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -807,29 +802,29 @@ fun IngredientDialog(
                                 }
                             }
                             DropdownMenu(
-                            expanded = unitDropdownExpanded,
-                            onDismissRequest = { unitDropdownExpanded = false },
-                            modifier = Modifier.background(SurfaceElevated)
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text("Килограммы (кг)", color = TextPrimary) },
-                                onClick = {
-                                    selectedUnit = MeasureUnit.KG
-                                    unitDropdownExpanded = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Литры (л)", color = TextPrimary) },
-                                onClick = {
-                                    selectedUnit = MeasureUnit.LITER
-                                    unitDropdownExpanded = false
-                                }
-                            )
+                                expanded = unitDropdownExpanded,
+                                onDismissRequest = { unitDropdownExpanded = false },
+                                modifier = Modifier.background(SurfaceElevated)
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("Килограммы (кг)", color = TextPrimary) },
+                                    onClick = {
+                                        selectedUnit = MeasureUnit.KG
+                                        unitDropdownExpanded = false
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Литры (л)", color = TextPrimary) },
+                                    onClick = {
+                                        selectedUnit = MeasureUnit.LITER
+                                        unitDropdownExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                 }
 
-                // Price Mode selector
                 Column {
                     Text("Тип стоимости", color = TextSecondary, fontSize = 12.sp)
                     Spacer(modifier = Modifier.height(6.dp))
@@ -881,7 +876,7 @@ fun IngredientDialog(
                     }
                     onConfirm(
                         Ingredient(
-                            id = initialIngredient?.id ?: java.util.UUID.randomUUID().toString(),
+                            id = initialIngredient?.id ?: UUID.randomUUID().toString(),
                             name = cleanName,
                             unit = selectedUnit,
                             quantity = qty,
@@ -1066,7 +1061,6 @@ fun RecipeCardItem(
             .clickable(onClick = onClick)
     ) {
         Column {
-            // Cover Image Section
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1098,7 +1092,6 @@ fun RecipeCardItem(
                     }
                 }
 
-                // Cover Upload Button overlay
                 Surface(
                     color = BgDark.copy(alpha = 0.8f),
                     shape = RoundedCornerShape(10.dp),
@@ -1127,7 +1120,6 @@ fun RecipeCardItem(
                 }
             }
 
-            // Recipe Info
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
